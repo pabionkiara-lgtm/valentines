@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aya</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka+One&family=Lora:ital@0;1&display=swap');
+
+        body {
+            background: linear-gradient(180deg, #ffeef2 0%, #ffc2d1 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* HEARTS BACKGROUND */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.2);
+            font-size: 2rem;
+            animation: float 6s linear infinite;
+            z-index: -1;
+            user-select: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* FLOWER IMAGE */
+        .bouquet-img {
+            width: 300px;
+            max-width: 90%;
+            height: auto;
+            /* This mix-blend-mode trick removes white backgrounds from jpgs! */
+            mix-blend-mode: multiply; 
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+            animation: popIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0) translateY(50px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* ENVELOPE STYLING */
+        .envelope-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-bottom: 50px;
+            animation: floatEnvelope 3s ease-in-out infinite;
+        }
+
+        @keyframes floatEnvelope {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .envelope {
+            width: 140px;
+            height: 90px;
+            background-color: #ff4d6d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.5);
+            color: white;
+            font-size: 50px;
+            transition: transform 0.2s;
+        }
+
+        .envelope:hover {
+            transform: scale(1.1);
+        }
+
+        .click-text {
+            margin-top: 15px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            color: #d6336c;
+            letter-spacing: 0.5px;
+            background: rgba(255,255,255,0.6);
+            padding: 8px 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* LETTER STYLING */
+        #letter {
+            display: none;
+            background-color: #fffcf8;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+            text-align: left;
+            position: relative;
+            z-index: 10;
+            border: 4px solid #ffccd5;
+            margin-bottom: 50px;
+        }
+
+        h1 { 
+            font-family: 'Dancing Script', cursive;
+            color: #ff4d6d; 
+            font-size: 2.5rem; 
+            margin-top: 0; 
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        p { 
+            font-family: 'Lora', serif;
+            color: #5a3e42; 
+            line-height: 1.8; 
+            font-size: 1.1rem;
+            margin-bottom: 15px; 
+        }
+
+        .highlight { 
+            font-family: 'Dancing Script', cursive;
+            color: #d6336c; 
+            font-size: 1.6rem; 
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            text-align: right;
+            margin-top: 20px;
+            color: #ff4d6d;
+            margin-right: 10px;
+        }
+        
+        .close-btn {
+            font-family: 'Fredoka One', cursive;
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            background: #ff4d6d;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 120px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.2s;
+        }
+        .close-btn:hover {
+             transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="bg-heart" style="left: 10%; animation-duration: 5s;">❤️</div>
+    <div class="bg-heart" style="left: 30%; animation-duration: 7s; animation-delay: 1s;">💖</div>
+    <div class="bg-heart" style="left: 70%; animation-duration: 6s; animation-delay: 2s;">💕</div>
+    <div class="bg-heart" style="left: 90%; animation-duration: 8s;">❤️</div>
+    <div class="bg-heart" style="left: 50%; animation-duration: 9s; animation-delay: 3s;">💝</div>
+
+    <img src="flowers.jpg" alt="Valentine Bouquet" class="bouquet-img" onclick="openLetter()">
+
+    <div class="envelope-wrapper" onclick="openLetter()">
+        <div class="envelope">💌</div>
+        <div class="click-text">A special surprise for my love 💖</div>
+    </div>
+
+    <div id="letter">
+        <h1>Happy Valentine's Day, Aya ko!</h1>
+        <p>My dearest love,</p>
+        <p>I want to start by saying thank you. I am very grateful to have you in my life. Meeting you was the best thing that's ever happened to me, and you make every day brighter just by being you.</p>
+        <p>Alam ko minsan mahirap magkalayo, pero salamat sa pagintindi. Konting tiis nalang, malapit na tayo magkita. I'm counting down the days until March so I can finally hold your hand.</p>
+        <p>Please be patient with me while I finish my studies and OJT. I know I get busy, but everything I do is for our future. After all this, I will give you the world.</p> 
+        <p>Sorry, heto muna yung flowers ko sayo. Next time, buong garden na ibibigay ko. Hehe chz.</p>
+        <p>I hope you appreciate this simple gift. You will always be my valentine this year, next year, and forever and ever.</p>
+        <div style="height: 2px; background: #ffccd5; width: 60%; margin: 30px auto; border-radius: 2px;"></div>
+        <p class="highlight">Kaw ang pinaka paborito kong tao sa buong mundo, ang nag iisang may hawak sa puso ko. Sobrang mahal na mahal kita higit pa sa buhay ko.</p>
+        <div class="signature">
+            Love,<br>
+            Kiara
+        </div>
+        <div class="close-btn" onclick="location.reload()">Close Letter</div>
+    </div>
+
+    <script>
+        function openLetter() {
+            const letter = document.getElementById('letter');
+            const envelope = document.querySelector('.envelope-wrapper');
+            const flowers = document.querySelector('.bouquet-img');
+            const music = document.getElementById('bgMusic');
+
+            envelope.style.display = 'none';
+            flowers.style.display = 'none';
+            letter.style.display = 'block';
+            music.play().catch(error => { console.log("Audio play failed."); });
+        }
+    </script>
+</body>
+</html>
